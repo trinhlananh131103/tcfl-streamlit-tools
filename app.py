@@ -9,18 +9,27 @@ st.set_page_config(
 
 st.title("🀄 華語數位備課工作站 — Python 工具組")
 st.caption("整合教材等級比對、資訊差工作單、聽說讀寫與互動教學小工具")
+tools = [
+    "1. 生詞等級與詞頻檢核器",
+    "2. 資訊差 (Information Gap) 工作單產生器",
+    "3. 聽力／朗讀練習題庫產生器",
+    "4. 語法句型造句與偏誤診斷助手",
+    "5. 課堂互動分組與計時器",
+]
 
-tool = st.sidebar.selectbox(
-    "選擇教學工具",
-    [
-        "1. 生詞等級與詞頻檢核器",
-        "2. 資訊差（Information Gap）工作單產生器",
-        "3. 聽力／朗讀練習題庫產生器",
-        "4. 語法句型造句與偏誤診斷助手",
-        "5. 課堂互動分組與計時器",
-    ],
-)
+raw_tool = str(st.query_params.get("tool", "")).strip().lower()
+default_idx = 0
 
+if raw_tool.isdigit():
+    idx = int(raw_tool) - 1
+    if 0 <= idx < len(tools):
+        default_idx = idx
+elif raw_tool:
+    for i, name in enumerate(tools):
+        if raw_tool in name.lower():
+            default_idx = i
+            break
+tool = st.sidebar.selectbox("選擇教學工具", tools, index=default_idx)
 if tool == "1. 生詞等級與詞頻檢核器":
     st.header("1. 生詞等級與詞頻檢核器")
     raw_words = st.text_area(
